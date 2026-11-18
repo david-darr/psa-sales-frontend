@@ -4,6 +4,7 @@ import AppLayout from './components/AppLayout'
 import Modal from './components/Modal'
 import AssignmentDialog from './components/AssignmentDialog'
 import SchoolContacts from './components/SchoolContacts'
+import RecordDuplicates from './components/RecordDuplicates'
 import { ErrorNotice, Pagination } from './components/WorkspaceUI'
 import { useResource, useDebounced } from './lib/crm'
 import { useAuth } from './hooks/useAuth'
@@ -54,7 +55,7 @@ function BusinessDetail({ id }) {
   const [editing, setEditing] = useState(false)
   const row = data?.school
   return <AppLayout title={row?.school_name || 'Business'} subtitle="Sponsorship relationship, contacts and next steps" actions={row && <button className="modern-btn-primary" onClick={() => setEditing(true)}>Edit business</button>}>
-    <Link to="/businesses/records">← All businesses</Link><ErrorNotice error={error} />
+    <Link to="/businesses/records">← All businesses</Link><ErrorNotice error={error} /><RecordDuplicates key={id} id={id} />
     {loading && !row && <p role="status">Loading business…</p>}
     {row && <><div className="business-detail-grid"><section className="workspace-panel business-panel"><h2>{label(row.status)}</h2><p>{row.industry || 'Industry not added'}</p><dl><dt>Owner</dt><dd>{row.owner_name || 'Unassigned'}</dd><dt>Sponsorship value</dt><dd>{row.sponsorship_value == null ? 'Not set' : money(row.sponsorship_value)}</dd><dt>Address</dt><dd>{row.address || 'Not added'}</dd><dt>Website</dt><dd>{row.website || 'Not added'}</dd><dt>Next action</dt><dd>{row.next_action || 'Choose a next action'}{row.next_action_at && ` · ${row.next_action_at.slice(0, 10)}`}</dd></dl><p className="business-notes">{row.notes || 'No notes yet.'}</p><Link className="modern-btn-primary" to={`/businesses/outreach?tab=compose&school_ids=${row.id}`}>Prepare sponsorship outreach</Link></section><section className="workspace-panel business-panel"><h2>Relationship history</h2>{data.timeline.length ? data.timeline.map((item, i) => <div className="business-activity" key={i}><strong>{item.kind}</strong><p>{item.detail}</p><small>{item.at?.slice(0, 10)}</small></div>) : <p>No activity recorded yet.</p>}</section></div><SchoolContacts schoolId={row.id} onChanged={reload} /></>}
     {editing && <BusinessEditor record={row} onClose={() => setEditing(false)} onSaved={reload} />}

@@ -6,6 +6,7 @@ import Icon from './components/Icon'
 import Modal from './components/Modal'
 import TaskDialog from './components/TaskDialog'
 import SchoolContacts from './components/SchoolContacts'
+import RecordDuplicates from './components/RecordDuplicates'
 import { Panel, Empty, ErrorNotice } from './components/WorkspaceUI'
 import { STAGES, dateLabel, dueLabel, useResource } from './lib/crm'
 import api from './lib/api'
@@ -248,6 +249,7 @@ export default function SchoolWorkspace() {
       }
     >
       <ErrorNotice error={error || actionError || taskData.error} />
+      <RecordDuplicates key={id} id={id} />
       {notice && (
         <div
           className="ui-alert tone-success"

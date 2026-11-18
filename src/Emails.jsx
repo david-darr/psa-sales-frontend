@@ -15,10 +15,12 @@ import AttachmentCatalog from './components/outreach/AttachmentCatalog'
 import TemplateLibrary from './components/outreach/TemplateLibrary'
 import SequencesPanel from './components/outreach/SequencesPanel'
 import AgentApprovals from './components/outreach/AgentApprovals'
+import CampaignPlans from './components/outreach/CampaignPlans'
 import OutreachStart from './components/outreach/OutreachStart'
 import { OUTREACH_VIEWS, OUTREACH_SECTIONS, outreachView } from './emails/outreachNavigation'
 import ComposeFlow from './components/outreach/ComposeFlow'
 import HistoryTab from './components/outreach/HistoryTab'
+import OutreachReporting from './components/outreach/OutreachReporting'
 import InboxTab from './components/outreach/InboxTab'
 import { LimitMeter, MailboxCallout } from './components/outreach/bits'
 import './styles/outreach.css'
@@ -195,6 +197,7 @@ export default function Emails() {
 
         {tab === 'followups' && <ComposeFlow key="followup" kind="followup" {...flowProps} />}
         {tab === 'sequences' && <SequencesPanel />}
+        {tab === 'campaigns' && <CampaignPlans />}
         {tab === 'approvals' && <AgentApprovals />}
 
         {tab === 'inbox' && (
@@ -207,6 +210,7 @@ export default function Emails() {
           />
         )}
 
+        {tab === 'reporting' && <OutreachReporting />}
         {tab === 'history' && <HistoryTab emails={center.sentEmails} rev={rev} />}
 
         {tab === 'attachments' && <AttachmentCatalog />}

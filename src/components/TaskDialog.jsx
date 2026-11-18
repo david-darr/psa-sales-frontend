@@ -98,6 +98,7 @@ export default function TaskDialog({ onClose, onSaved, school }) {
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
             >
+              <option value="low">Low priority</option>
               <option value="normal">Normal</option>
               <option value="high">High priority</option>
             </select>

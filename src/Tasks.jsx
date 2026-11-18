@@ -15,6 +15,7 @@ import {
   useResource,
 } from './lib/crm'
 import api from './lib/api'
+import TaskbarSyncNotice from './components/TaskbarSyncNotice'
 
 const VIEWS = [
   ['open', 'All open'],
@@ -91,6 +92,7 @@ export default function Tasks() {
       }
     >
       <ErrorNotice error={error || actionError} />
+      {user.admin && <TaskbarSyncNotice />}
       {schoolId && (
         <div className="workspace-onboarding">
           <div>
@@ -182,8 +184,8 @@ export default function Tasks() {
                   </span>
                 </div>
               </div>
-              {task.priority === 'high' && (
-                <span className="task-priority">High priority</span>
+              {['high','low'].includes(task.priority) && (
+                <span className="task-priority">{task.priority === 'high' ? 'High priority' : 'Low priority'}</span>
               )}
               {task.status === 'open' && (
                 <div className="workspace-actions">

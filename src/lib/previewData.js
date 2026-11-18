@@ -626,6 +626,10 @@ function previewRequest(path, { method = 'GET', body = {}, formData } = {}) {
           ),
         ),
     })
+  if (/^\/api\/crm\/schools\/\d+\/duplicates$/.test(endpoint)) return {items:[],can_merge:user.admin}
+  if (endpoint === '/api/outreach/campaign-plans') return {items:[],total:0,page:1}
+  if (endpoint === '/api/integrations/taskbar/status') return {enabled:false,pending_assignments:[],recent_errors:[]}
+  if (endpoint === '/api/outreach/reporting') return {start:params.get('start'),end:params.get('end'),totals:{sent:2},by_template:[{key:'demo',label:'Fictional intro',sent:2,conversations:2,replied:1,reply_rate:50}],by_audience:[{key:'general',label:'General',sent:2,conversations:2,replied:1,reply_rate:50}],days:[{day:params.get('end'),sent:2}],note:'Fictional preview results. No mail is sent.'}
   if (endpoint === '/api/profile') return clone(user)
   if (endpoint === '/api/my-schools') return clone(scoped(schools, params))
   if (endpoint === '/api/sent-emails') return clone(scoped(emails, params))
